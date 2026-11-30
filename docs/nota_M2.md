@@ -21,7 +21,7 @@ Isabelle Maciel dos Santos (`@isabellesmaciel`)
 | Nós da AST, `Visitante` e impressão em árvore | [`minilang/arvore.py`](../minilang/arvore.py) |
 | Erro `[SINTÁTICO] Linha L, Coluna C: ...` | [`minilang/errors.py`](../minilang/errors.py) |
 | CLI com `--ast` (léxico + sintático numa execução) | [`minilang/cli.py`](../minilang/cli.py) |
-| 36 testes do parser (48 no total) | [`tests/test_parser.py`](../tests/test_parser.py) |
+| 39 testes do parser (integrando a suíte de 131 testes do projeto) | [`tests/test_parser.py`](../tests/test_parser.py) |
 | 3 novos programas válidos, 4 inválidos sintáticos | [`exemplos/`](../exemplos/) |
 
 ## 2. Decisões de projeto

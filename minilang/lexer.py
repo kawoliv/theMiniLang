@@ -37,9 +37,11 @@ class Lexer:
             self.coluna += 1
         return c
 
+    _LETRAS_ACENTUADAS = frozenset("áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ")
+
     def _e_letra(self, c: str) -> bool:
-        """Apenas letra que pode INICIAR uma palavra ou identificador (conforme edital Seção 4)."""
-        return c.isalpha()
+        """Apenas letra [a-zA-ZáàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ] que pode INICIAR uma palavra ou identificador."""
+        return ("a" <= c <= "z") or ("A" <= c <= "Z") or (c in self._LETRAS_ACENTUADAS)
 
     def _e_digito(self, c: str) -> bool:
         """Dígito decimal [0-9]."""
@@ -47,7 +49,7 @@ class Lexer:
 
     def _e_parte_palavra(self, c: str) -> bool:
         """Caractere que pode CONTINUAR um identificador ou palavra reservada."""
-        return c.isalpha() or self._e_digito(c) or c == "_"
+        return self._e_letra(c) or self._e_digito(c) or c == "_"
 
     def _pular_espacos_e_comentarios(self) -> None:
         """Descarta espaços, tabulações, quebras de linha e comentários '#'."""

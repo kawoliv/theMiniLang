@@ -71,6 +71,13 @@ class TestLexer(unittest.TestCase):
         self.assertEqual(len(lexer2.erros), 1, "Deveria rejeitar número seguido de letras sem espaço (123abc)")
         self.assertIn("identificador ou número malformado '123abc'", lexer2.erros[0])
 
+    def test_rejeita_letras_unicode_fora_do_alfabeto_portugues(self):
+        lexer = Lexer("α = 1; ação = 2;")
+        tokens = lexer.tokenizar()
+        self.assertEqual(len(lexer.erros), 1)
+        self.assertIn("α", lexer.erros[0])
+        self.assertEqual(tokens[3].lexema, "ação")
+
     def test_operadores_relacionais_e_atribuicao(self):
         fonte = "== != <= >= = < >"
         lexer = Lexer(fonte)

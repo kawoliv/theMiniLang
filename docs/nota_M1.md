@@ -37,7 +37,7 @@ O módulo léxico é responsável por transformar o fluxo linear de caracteres d
 - `minilang/errors.py`: Definição da exceção `LexicalError` formatada no padrão oficial `[LÉXICO]`.
 - `minilang/__main__.py`: Interface de linha de comando alternativa via módulo (`python -m minilang`).
 - `docs/afd.md`: Documentação formal do AFD contendo as expressões regulares, diagrama Mermaid e tabela de transições.
-- `tests/test_lexer.py`: Suíte de testes unitários automatizados com `unittest` (12 testes).
+- `tests/test_lexer.py`: Suíte de testes unitários automatizados com `unittest` (14 testes após os *fixes* de conformidade).
 - `exemplos/`: Programas de teste válidos e programas com erros léxicos intencionais.
 
 ## 4. Testes e Validação
@@ -49,7 +49,7 @@ A implementação foi submetida a baterias de testes automatizados e manuais cob
 4. **Descarte de comentários e espaços:** Linhas comentadas com `#` e diferentes combinações de espaços/quebras de linha.
 5. **Detecção e formatação de erros:** Padrão `[LÉXICO] Linha L, Coluna C:` para caracteres inválidos e operadores malformados (`!`).
 
-Todos os 12 testes automatizados foram executados via `python -m unittest discover -s tests -v` com 100% de sucesso.
+Todos os 14 testes unitários do módulo léxico (integrando a suíte completa de 131 testes do projeto) foram executados via `python -m unittest discover -s tests -v` com 100% de sucesso.
 
 ---
 

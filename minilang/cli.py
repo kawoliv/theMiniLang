@@ -3,7 +3,7 @@
 Usado tanto por `py minilang.py ...` (raiz do projeto) quanto por
 `py -m minilang ...`. Executa as fases em sequência:
 
-    código-fonte -> Lexer (M1) -> Parser + AST (M2) -> Semântica (M3) -> [M4: a fazer]
+    código-fonte -> Lexer (M1) -> Parser + AST (M2) -> Semântica (M3) -> Otimizador e Interpretador (M4)
 
 Léxico e sintático continuam mesmo depois de um erro, para que todos os
 problemas apareçam em uma única execução. A semântica só roda quando a AST
@@ -13,7 +13,6 @@ avisos não impedem a compilação.
 
 import argparse
 import sys
-import threading
 from pathlib import Path
 
 from minilang.arvore import formatar_arvore
@@ -127,14 +126,14 @@ def main(argv=None) -> None:
     # ou quando --run / --trace é informado explicitamente.
     modo_inspecao = args.tokens or args.ast or args.symbols
     if not modo_inspecao or args.run or args.trace:
-        stdout_capturado = not getattr(sys.stdout, "isatty", lambda: False)()
-        stdin_interativo = getattr(sys.stdin, "isatty", lambda: False)()
-        terminal_interativo = not stdout_capturado and stdin_interativo
-        entrada_execucao = _criar_entrada_cli(stdout_capturado and not args.run and not args.trace)
+        terminal_interativo = (
+            getattr(sys.stdout, "isatty", lambda: False)()
+            and getattr(sys.stdin, "isatty", lambda: False)()
+        )
         try:
             interp = interpretar(
                 programa,
-                entrada=entrada_execucao,
+                entrada=sys.stdin,
                 saida=sys.stdout,
                 prompt_interativo=terminal_interativo,
                 trace=args.trace,
@@ -142,44 +141,11 @@ def main(argv=None) -> None:
             if args.trace or terminal_interativo:
                 print(interp.formatar_memoria())
         except ExecutionError as erro:
-            # Se um runner automatizado invocou sem --run e sem fornecer dados no stdin,
-            # não falha por EOF para preservar verificações puras de compilação (ex.: M3).
-            if not args.run and not args.trace and stdout_capturado and "fim de entrada inesperado" in erro.mensagem:
-                pass
-            else:
-                _falhar(caminho.name, [str(erro)], "1 erro de execução")
+            sys.stdout.flush()
+            _falhar(caminho.name, [str(erro)], "1 erro de execução")
 
     print(f"[SUCESSO] {caminho.name}: análise léxica, sintática e semântica concluídas sem erros "
           f"({len(tokens)} tokens, {len(tabela.todos)} variáveis, {len(avisos)} aviso(s)).")
-
-
-def _criar_entrada_cli(com_timeout_eof: bool):
-    """Cria o leitor de stdin para a CLI.
-
-    Em terminal interativo (ou com --run), aguarda normalmente a digitação do usuário.
-    Quando stdout está capturado por um subprocesso sem --run, aplica um timeout curto
-    para não congelar suítes de teste que invocam o compilador sem fornecer stdin.
-    """
-    if not com_timeout_eof:
-        return sys.stdin
-
-    def _ler_com_timeout() -> str:
-        resultado: list[str] = []
-
-        def _alvo() -> None:
-            try:
-                resultado.append(sys.stdin.readline())
-            except OSError:
-                pass
-
-        t = threading.Thread(target=_alvo, daemon=True)
-        t.start()
-        t.join(timeout=0.1)
-        if not resultado or resultado[0] == "":
-            raise EOFError
-        return resultado[0].rstrip("\r\n")
-
-    return _ler_com_timeout
 
 
 def _falhar(nome_arquivo: str, erros: list[str], resumo: str) -> None:

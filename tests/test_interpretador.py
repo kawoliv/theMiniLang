@@ -282,6 +282,12 @@ class TestCLIBackEnd(unittest.TestCase):
         self.assertIn("[EXECUÇÃO]", res.stderr)
         self.assertIn("[FALHA] Compilação interrompida: 1 erro de execução.", res.stderr)
 
+        res_eof = self._rodar_cli(str(EXEMPLOS / "validos" / "fatorial.ml"), entrada="")
+        self.assertEqual(res_eof.returncode, 1)
+        self.assertIn("[EXECUÇÃO]", res_eof.stderr)
+        self.assertIn("fim de entrada inesperado", res_eof.stderr)
+        self.assertNotIn("[SUCESSO]", res_eof.stdout)
+
     def test_cli_trace_exibe_passo_a_passo_e_memoria_final(self):
         res = self._rodar_cli(str(EXEMPLOS / "validos" / "fatorial.ml"), "--trace", entrada="4\n")
         self.assertEqual(res.returncode, 0, res.stderr)

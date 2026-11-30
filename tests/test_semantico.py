@@ -296,7 +296,7 @@ class TestExemplos(unittest.TestCase):
         self.assertEqual(falha.returncode, 1)
         self.assertEqual(falha.stderr.count("[SEMÂNTICO]"), 9)
 
-        avisos = rodar(str(EXEMPLOS / "validos" / "avisos_inicializacao.ml"))
+        avisos = rodar(str(EXEMPLOS / "validos" / "avisos_inicializacao.ml"), "--symbols")
         self.assertEqual(avisos.returncode, 0)          # avisos não impedem a compilação
         self.assertIn("aviso:", avisos.stderr)
 

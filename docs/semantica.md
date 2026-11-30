@@ -127,5 +127,5 @@ A opção `--ast` mostra a árvore já anotada:
     └── dir: Identificador 'i' : inteiro  [10:17]
 ```
 
-O back-end (M4) vai usar essas anotações e a tabela de símbolos para gerar o código de três
-endereços.
+O back-end (M4) utiliza essas anotações de tipo e a tabela de símbolos para otimizar
+(`minilang/otimizador.py`) e interpretar diretamente a AST (`minilang/interpretador.py`).

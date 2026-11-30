@@ -22,7 +22,8 @@ Isabelle Maciel dos Santos (`@isabellesmaciel`)
 | CLI: execução padrão, `--run`, `--trace`, prompt `[LEIA]` e tabela de memória | [`minilang/cli.py`](../minilang/cli.py) |
 | 31 testes automatizados do Back-End | [`tests/test_interpretador.py`](../tests/test_interpretador.py) |
 | Módulo de Otimização (`Otimizador(Visitante)` com Constant Folding e LICM, flag `--optimize`) | [`minilang/otimizador.py`](../minilang/otimizador.py) |
-| 10 testes automatizados de Otimização (130 testes no total da suíte) | [`tests/test_otimizador.py`](../tests/test_otimizador.py) |
+| 10 testes automatizados de Otimização (131 testes no total da suíte M1–M4) | [`tests/test_otimizador.py`](../tests/test_otimizador.py) |
+| Relatório Técnico Final (6 a 10 páginas) e 9 evidências visuais (prints) | [`docs/RELATORIO_TECNICO.md`](RELATORIO_TECNICO.md), [`docs/Relatorio_Tecnico_MiniLang_A3.pdf`](Relatorio_Tecnico_MiniLang_A3.pdf) e [`docs/evidencias/`](evidencias/) |
 
 ## 2. Cobertura da rubrica
 
@@ -30,7 +31,7 @@ Isabelle Maciel dos Santos (`@isabellesmaciel`)
 |---|---|
 | Back-end funcional (4,0) | `Interpretador(Visitante)` executa toda a linguagem base e a Extensão D sobre a AST anotada |
 | Otimização demonstrada (1,5) | Dobradura de Constantes (*Constant Folding*) e Movimentação de Invariantes de Laço (LICM) ativadas via `--optimize` |
-| Relatório Técnico de 6 a 10 páginas (2,5) | Consolidado a partir de `afd.md`, `gramatica.md`, `semantica.md` e `backend.md` |
+| Relatório Técnico de 6 a 10 páginas (2,5) | Consolidado em [`RELATORIO_TECNICO.md`](RELATORIO_TECNICO.md) e [`Relatorio_Tecnico_MiniLang_A3.pdf`](Relatorio_Tecnico_MiniLang_A3.pdf) a partir de `afd.md`, `gramatica.md`, `semantica.md` e `backend.md`, com 9 prints em `docs/evidencias/` |
 | Apresentação e arguição oral + domínio individual (2,0) | Modo interativo com `[LEIA]`, rastreamento `--trace` e tabela de estado final da memória |
 
 ## 3. Decisões de projeto
@@ -77,6 +78,8 @@ py minilang.py exemplos/validos/expressoes.ml
 py minilang.py exemplos/validos/exemplo_para.ml --ast --run
 
 # Verificação da otimização antes/depois e execução otimizada
+py minilang.py exemplos/validos/otimizacao.ml --ast --run
+py minilang.py exemplos/validos/otimizacao.ml --ast --optimize --run
 py minilang.py exemplos/validos/expressoes.ml --ast
 py minilang.py exemplos/validos/expressoes.ml --ast --optimize --run
 

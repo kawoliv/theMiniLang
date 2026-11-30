@@ -21,7 +21,7 @@ Isabelle Maciel dos Santos (`@isabellesmaciel`)
 | Analisador semântico (Visitor sobre a AST) | [`minilang/semantico.py`](../minilang/semantico.py) |
 | Erro `[SEMÂNTICO] Linha L, Coluna C: ...` | [`minilang/errors.py`](../minilang/errors.py) |
 | CLI: `--symbols` e `--ast` com tipos | [`minilang/cli.py`](../minilang/cli.py) |
-| 36 testes semânticos (84 no total) | [`tests/test_semantico.py`](../tests/test_semantico.py) |
+| 37 testes semânticos (integrando a suíte de 131 testes do projeto) | [`tests/test_semantico.py`](../tests/test_semantico.py) |
 | 4 programas inválidos semânticos e 1 válido com avisos | [`exemplos/`](../exemplos/) |
 
 ## 2. Cobertura da rubrica

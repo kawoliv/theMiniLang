@@ -194,6 +194,13 @@ O módulo [`minilang/otimizador.py`](../minilang/otimizador.py) implementa a cla
 
 Em [`minilang/cli.py`](../minilang/cli.py), quando `--optimize` é informado e não há erros semânticos, `otimizar(programa)` é executado **antes** da impressão de `--ast` e **antes** da chamada a `interpretar(programa)`.
 
+**Exemplo completo combinado (`exemplos/validos/otimizacao.ml`):**
+Este programa reúne *Constant Folding* (`base = (10 + 5) * 2 - 4;`, `fator = 3 + 4 * 2;`) e *LICM* (`base * fator + 1` movida para `_inv_0` antes do laço `para`), executável com:
+```bash
+py minilang.py exemplos/validos/otimizacao.ml --ast --run
+py minilang.py exemplos/validos/otimizacao.ml --ast --optimize --run
+```
+
 **Exemplo de Dobradura de Constantes (`exemplos/validos/expressoes.ml`):**
 - Sem `--optimize`: `x = 10 - 3 - 2;` gera `Binaria '-' (Binaria '-' (Numero 10, Numero 3), Numero 2)`.
 - Com `--optimize`: reduzido diretamente para `Numero 5 : inteiro  [7:14]`.
